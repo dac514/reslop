@@ -160,6 +160,8 @@ tests/helper.lua              test helpers for tests/*_test.lua
   (`ExampleToolGui` for every ViewBuilder control, `ExampleToolSlicedProcess` for coroutines).
 - Known gaps in the definitions (upstream README): `__eq/__lt/__le/__index` metamethods are not
   annotated, and constructors return the class rather than an instance.
+- Renoise 3.5.5 removed the SQLite statement fields `unames`, `uvalues` and `utypes`. Use
+  `names`, `types` and `values`. The definitions and `docs/renoise/guide/sqlite.md` still list them.
 
 ## Renoise facts learned while building this kit
 
@@ -184,8 +186,9 @@ tests/helper.lua              test helpers for tests/*_test.lua
   running. The bridge reports the load error for `src/` modules, and `just check` catches syntax
   errors before that.
 - `_AUTO_RELOAD_DEBUG = true` makes Renoise reload the tool whenever its window regains focus
-  after a file changed, and *opening a dialog counts as regaining focus*. That is why it is off
-  in `main.lua` and `just reload` goes through OSC instead.
+  after a file changed, and *opening a dialog counts as regaining focus*. That is why
+  `just reload` goes through OSC. `main.lua` leaves the global unset: the 3.5.5 release notes
+  say older versions treated any non-nil value as on, `false` included.
 - A tool's custom dialog is a separate OS window; `just screenshot` captures it as its own PNG.
 - Renoise loads tools before it has finished starting. In that phase `renoise.app().theme` and
   `renoise.app().theme_observable` raise "can not access the application theme while the

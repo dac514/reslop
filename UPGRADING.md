@@ -18,6 +18,43 @@ project, or follow its steps by hand. These rules apply to every entry:
 - Skip an entry whose changes your project already has.
 - Run the checks the entry names. An assistant shows you the diff before committing.
 
+## 2026-12: Renoise 3.5.5
+
+**The problem.** Renoise 3.5.5 fixed several Lua API bugs, and two of them affect projects
+made from ReSlop:
+
+- The kit's `main.lua` set `_AUTO_RELOAD_DEBUG = false` to keep auto-reload off. The 3.5.5
+  release notes say older versions treated any value other than nil as on.
+- 3.5.5 removed the SQLite statement fields `unames`, `uvalues` and `utypes`. The
+  vendored definitions still list them.
+
+The vendored definitions also described two `SampleLfoModulationDevice` properties that
+do not exist. They are `dephase` and `amplitude`, not `phase` and `amount`.
+
+**The fix.** ReSlop's `main.lua` no longer sets `_AUTO_RELOAD_DEBUG`, so it is nil and off
+in every Renoise version. The definitions are refreshed from upstream, and `CLAUDE.md`
+notes the SQLite change. The API version is still 6.2.
+
+**Steps:**
+
+1. In `<Id>.xrnx/main.lua`, delete the line `_AUTO_RELOAD_DEBUG = false`. Keep it if your
+   project sets the global to `true` on purpose. Copy the comment above it from ReSlop's
+   `main.lua`.
+2. Refresh the vendored definitions and guide pages.
+   ```sh
+   just update-defs
+   ```
+3. In `CLAUDE.md`, copy two bullets from ReSlop's copy: the `_AUTO_RELOAD_DEBUG` bullet
+   under "Renoise facts learned while building this kit", and the SQLite bullet at the end
+   of "API knowledge".
+4. Search your own code for the removed and renamed names, and replace them.
+   ```sh
+   grep -rnE 'unames|uvalues|utypes|\.phase\b|\.amount\b' <Id>.xrnx/src
+   ```
+5. Run `just check` and `just test`.
+
+**Prompt:** `Apply the "2026-12: Renoise 3.5.5" entry of https://github.com/dac514/reslop/blob/main/UPGRADING.md, following the rules at the top of that page.`
+
 ## 2026-11: shorter CLAUDE.md
 
 **The problem.** Claude Code loads `CLAUDE.md` in every session. The kit's copy had grown
