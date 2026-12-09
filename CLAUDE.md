@@ -174,8 +174,11 @@ tests/helper.lua              test helpers for tests/*_test.lua
   launches should close inherited descriptors (or be started through the OS shell).
 - `print` goes only to Renoise's Scripting Terminal (not Log.txt, not stdout); the bridge
   captures it, so `just eval`/`just log` is the way to read it.
-- Relative `require` resolves only while `main.lua` is loading (Renoise's working directory is
-  elsewhere in callbacks); `main.lua` prepends `bundle_path` to `package.path` for that reason.
+- Renoise runs a tool's code, callbacks included, with the tool's folder as the current folder.
+  Tools inherit the `LUA_PATH` environment variable, which replaces Lua's built-in
+  `package.path`. `main.lua` puts `<bundle>/?.lua` and `<bundle>/?/init.lua` first, so
+  `require "src.x"` finds `src/x.lua` and `src/x/init.lua` whatever `LUA_PATH` holds.
+  `tests/module_path_test.lua` keeps the test runner's patterns the same as `main.lua`'s.
 - `renoise.app():install_tool(path)` with a *directory* nests a copy inside an existing install;
   with a `.xrnx` zip it upgrades in place. `renoise.py` always sends a zip.
 - The OSC `/renoise/evaluate` endpoint runs in a sandbox (no `io`, `os`, `require`) and never
