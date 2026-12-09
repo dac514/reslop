@@ -19,12 +19,12 @@ local DEV = io.exists(bundle_path .. "dev/bridge.lua")
 package.path = bundle_path .. "?.lua;" .. package.path
 
 -- Renoise can reload this tool by itself whenever its window regains focus after
--- a file changed (`_AUTO_RELOAD_DEBUG = true`). It is off here because opening a
--- dialog counts as "regaining focus", which makes `just reload-soft` unreliable;
--- `just reload` does a full reload through OSC instead. It is off because the
--- global is left unset: the Renoise 3.5.5 release notes say older versions treated
--- any non-nil value as on, `false` included. Set it to `true` if you edit in an
--- external editor and like alt-tab reloads.
+-- a file changed (`_AUTO_RELOAD_DEBUG = true`). The kit keeps it off because opening
+-- a dialog counts as "regaining focus", which makes `just reload-soft` unreliable;
+-- `just reload` does a full reload through OSC instead. The global is left unset,
+-- not `false`: the Renoise 3.5.5 release notes say older versions treated any
+-- non-nil value as on. Set it to `true` if you edit in an external editor and like
+-- alt-tab reloads.
 
 -- Preferences: created once per tool load; Renoise persists them as
 -- preferences.xml inside the tool folder.
