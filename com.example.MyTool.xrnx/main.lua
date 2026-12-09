@@ -21,9 +21,8 @@ package.path = bundle_path .. "?.lua;" .. package.path
 -- Renoise can reload this tool by itself whenever its window regains focus after
 -- a file changed (`_AUTO_RELOAD_DEBUG = true`). It is off here because opening a
 -- dialog counts as "regaining focus", which makes `just reload-soft` unreliable;
--- `just reload` does a full reload through OSC instead. Enable it if you edit in
--- an external editor and like alt-tab reloads.
-_AUTO_RELOAD_DEBUG = false
+-- `just reload` does a full reload through OSC instead. Set it to `true` if you
+-- edit in an external editor and like alt-tab reloads.
 
 -- Preferences: created once per tool load; Renoise persists them as
 -- preferences.xml inside the tool folder.
