@@ -3,7 +3,7 @@
 Vendored copy of the LuaCATS definitions for the Renoise Lua API.
 
 - Source: https://github.com/renoise/definitions
-- Commit: 6881b1bf1182ddbca26679238c19f0a51f33f3c9 (2026-10-22, ref master)
+- Commit: 5488cb9dc9431419d198c1c71cdb6ed07cf11dde (2026-11-30, ref master)
 - API version: 6.2
 - License: MIT (see LICENSE in this folder)
 
