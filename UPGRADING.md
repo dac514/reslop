@@ -38,8 +38,8 @@ do not exist. The real names are `dephase` and `amplitude`, not `phase` and `amo
 
 **The fix.** ReSlop's `main.lua` no longer sets `_AUTO_RELOAD_DEBUG`, so it is nil and off
 in every Renoise version. `just update-defs` brings in the newest definitions and guide
-pages. Until upstream has a fix, `CLAUDE.md` carries a temporary note about it. The API
-version is still 6.2.
+pages. While upstream lacks a fix, ReSlop's `CLAUDE.md` carries a temporary note about it.
+The API version is still 6.2.
 
 **Steps:**
 
