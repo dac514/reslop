@@ -160,9 +160,6 @@ tests/helper.lua              test helpers for tests/*_test.lua
   (`ExampleToolGui` for every ViewBuilder control, `ExampleToolSlicedProcess` for coroutines).
 - Known gaps in the definitions (upstream README): `__eq/__lt/__le/__index` metamethods are not
   annotated, and constructors return the class rather than an instance.
-- SQLite statements have no `unames`, `uvalues` or `utypes` (removed in 3.5.5); use `names`,
-  `types`, `values`. Delete this line once `just update-defs` vendors renoise/definitions#49
-  and renoise/xrnx#22.
 
 ## Renoise facts learned while building this kit
 
