@@ -13,10 +13,10 @@
 local bundle_path = renoise.tool().bundle_path
 local DEV = io.exists(bundle_path .. "dev/bridge.lua")
 
--- Renoise resolves relative `require` paths only while loading main.lua (its
--- working directory is elsewhere during callbacks). Make `require "src.x"`
--- work everywhere, including the dev bridge's soft reload.
-package.path = bundle_path .. "?.lua;" .. package.path
+-- Find modules in this bundle first: `require "src.x"` loads src/x.lua or
+-- src/x/init.lua, whatever the LUA_PATH environment variable says. `just test`
+-- uses the same patterns; tests/module_path_test.lua checks that they match.
+package.path = bundle_path .. "?.lua;" .. bundle_path .. "?/init.lua;" .. package.path
 
 -- Renoise can reload this tool by itself whenever its window regains focus after
 -- a file changed (`_AUTO_RELOAD_DEBUG = true`). It is off here because opening a
